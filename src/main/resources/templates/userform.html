@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Information Form</title>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<style>
+	body{
+	    font-family:'Inter',sans-serif;
+	    background:url('/images/bg1cakes.jpg') center center/cover no-repeat fixed;
+	    min-height:100vh;
+	}
+
+	body::before{
+	    content:'';
+	    position:fixed;
+	    inset:0;
+	    background:rgba(0,0,0,0.55);
+	    z-index:-1;
+	}
+	.form-card{
+	    width:600px;
+	    max-width:95%;
+	    background:rgba(255,255,255,0.95);
+	    padding:40px;
+	    border-radius:20px;
+	    box-shadow:0 20px 45px rgba(0,0,0,.25);
+	}
+	.page-title{
+	    color:#0f172a;
+	    font-weight:800;
+	    margin-bottom:10px;
+	}
+	label{
+	    font-weight:600;
+	    color:#334155;
+	    font-size:15px;
+	}
+	.form-control{
+	    height:48px;
+	    border-radius:10px;
+	    font-size:15px;
+	}
+	textarea.form-control{
+	    height:120px;
+	}
+	.btn-dark{
+	    background:#0f172a;
+	    border:none;
+	    border-radius:10px;
+	    padding:12px;
+	    font-weight:600;
+	}
+
+	.btn-dark:hover{
+	    background:#1e293b;
+	}
+	.modal-content{
+	    border-radius:15px;
+	}
+
+	.modal-header{
+	    background:#0f172a;
+	    color:white;
+	}
+	.modal-dialog{
+	    max-width:600px;
+	}
+</style>
+<body>
+
+	<div class="container d-flex justify-content-center align-items-center"
+	     style="min-height:90vh;">
+
+	    <div class="form-card">
+
+	        <h2 class="text-center page-title">
+	            Delivery Information
+	        </h2>
+
+	        <p class="text-center text-muted mb-4">
+	            Please enter your details to complete your bakery order
+	        </p>
+
+	        <form id="customerForm">
+        <div class="form-group">
+            <label for="fullname">Full Name</label>
+            <input type="text" class="form-control" id="fullname" placeholder="Enter full name" required>
+        </div>
+        <div class="form-group">
+            <label for="mobilenumber">Mobile Number</label>
+            <input type="tel" class="form-control" id="mobilenumber" placeholder="Enter mobile number" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" class="form-control" id="email" placeholder="Enter email" required>
+        </div>
+		<div class="form-group">
+		    <label>Address</label>
+		    <textarea class="form-control"
+		              rows="4"
+		              id="address"
+		              required></textarea>
+		</div>
+		<button type="submit"
+		        class="btn btn-dark btn-block mt-4">
+		    Place Order
+		</button>
+    </form>
+	</div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="infoModal" tabindex="-1" role="dialog" aria-labelledby="infoModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+				<h5 class="modal-title">
+				    Order Confirmation
+				</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" id="popupContent">
+                <!-- Dynamic content will be inserted here -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script>
+    document.getElementById('customerForm').addEventListener('submit', function(event) {
+        event.preventDefault(); // Prevent the form from submitting normally
+
+        // Get form values
+        const fullname = document.getElementById('fullname').value;
+        const mobilenumber = document.getElementById('mobilenumber').value;
+        const email = document.getElementById('email').value;
+        const address = document.getElementById('address').value;
+
+        // Create content for the modal
+		const popupContent = `
+		    <div class="alert alert-success">
+		        Order details submitted successfully!
+		    </div>
+
+		    <p><strong>Full Name:</strong> ${fullname}</p>
+		    <p><strong>Mobile Number:</strong> ${mobilenumber}</p>
+		    <p><strong>Email:</strong> ${email}</p>
+		    <p><strong>Address:</strong> ${address}</p>
+		`;
+
+        // Display the modal with the entered information
+        document.getElementById('popupContent').innerHTML = popupContent;
+        $('#infoModal').modal('show');
+    });
+</script>
+
+</body>
+</html>

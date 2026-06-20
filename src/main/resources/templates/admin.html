@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Bakery Admin Dashboard</title>
+
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+	      rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+    <link rel="stylesheet"
+        href="https://use.fontawesome.com/releases/v5.7.0/css/all.css">
+
+    <style>
+		body{
+		    font-family:'Inter',sans-serif;
+		    background:#f4f7fc;
+		}
+
+        .navbar {
+            background: linear-gradient(90deg, #1e293b, #334155) !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar .nav-link {
+            color: white !important;
+            font-weight: 600;
+        }
+
+        .navbar-brand img {
+            border-radius: 10px;
+        }
+
+        .carousel img {
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .dashboard-title {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .dashboard-title h2 {
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .dashboard-title p {
+            color: #64748b;
+            font-size: 16px;
+        }
+
+		.card{
+		    border:none;
+		    border-radius:20px;
+		    overflow:hidden;
+		    transition:.35s;
+		    box-shadow:0 10px 30px rgba(0,0,0,.12);
+		    background:white;
+		}
+
+		.card:hover{
+		    transform:translateY(-8px);
+		    box-shadow:0 20px 40px rgba(0,0,0,.18);
+		}
+		.card{
+		    animation:fadeIn .8s ease;
+		}
+
+		@keyframes fadeIn{
+		    from{
+		        opacity:0;
+		        transform:translateY(20px);
+		    }
+
+		    to{
+		        opacity:1;
+		        transform:translateY(0);
+		    }
+		}
+
+        .category-card {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+        }
+
+		.card-body {
+		    padding: 45px;
+		    text-align: center;
+		}
+
+		.icon {
+		    font-size: 65px;
+		    margin-bottom: 18px;
+		}
+
+        .btn-custom {
+            border-radius: 30px;
+            font-weight: 600;
+            padding: 10px 25px;
+        }
+
+        .logout-btn {
+            background: #ef4444;
+            color: white !important;
+            border-radius: 20px;
+            padding: 8px 15px !important;
+        }
+		.card h5{
+		    color:#64748b;
+		    font-weight:600;
+		}
+
+		.card h2{
+		    font-size:36px;
+		    font-weight:800;
+		    color:#1e293b;
+		}
+		.card h3{
+		    font-size:30px;
+		    font-weight:700;
+		}
+
+		.card p{
+		    font-size:16px;
+		}
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+
+            <button class="navbar-toggler" type="button"
+                data-toggle="collapse"
+                data-target="#navbarSupportedContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse"
+                id="navbarSupportedContent">
+
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+						<a class="nav-link logout-btn"
+						   th:href="@{/login}">
+						    Logout
+						</a>
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Carousel -->
+    <div id="carouselExampleIndicators"
+        class="carousel slide"
+        data-ride="carousel">
+
+        <ol class="carousel-indicators">
+            <li data-target="#carouselExampleIndicators"
+                data-slide-to="0"
+                class="active"></li>
+
+            <li data-target="#carouselExampleIndicators"
+                data-slide-to="1"></li>
+        </ol>
+
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+                <img src="/images/image4.jpg"
+                    class="d-block w-100"
+                    alt="Bakery Image">
+            </div>
+
+            <div class="carousel-item">
+                <img src="/images/image5.jpg"
+                    class="d-block w-100"
+                    alt="Bakery Image">
+            </div>
+
+        </div>
+
+        <a class="carousel-control-prev"
+            href="#carouselExampleIndicators"
+            role="button"
+            data-slide="prev">
+
+            <span class="carousel-control-prev-icon"></span>
+        </a>
+
+        <a class="carousel-control-next"
+            href="#carouselExampleIndicators"
+            role="button"
+            data-slide="next">
+
+            <span class="carousel-control-next-icon"></span>
+        </a>
+    </div>
+
+	<div class="container mt-4">
+
+		<div class="container mt-4">
+
+			<div class="shadow-lg text-center"
+			     style="
+			        border-radius:10px;
+			        background:linear-gradient(135deg,#1e293b,#334155);
+			        color:white;
+			        padding:20px;">
+
+			    <p style="
+			        margin:0;
+			        font-size:20px;
+			        font-weight:600;
+			        white-space:nowrap;">
+
+			        Monitor products, manage customer orders and oversee bakery operations from one central platform.
+
+			    </p>
+
+			</div>
+
+		</div>
+
+	</div>
+
+	<div class="container mt-4">
+	    <div class="row justify-content-center">
+
+	        <!-- Categories Card -->
+	        <div class="col-md-4 mb-4">
+	            <div class="card category-card">
+	                <div class="card-body">
+
+	                    <div class="icon">
+	                        <i class="fas fa-list"></i>
+	                    </div>
+
+	                    <h3>Categories</h3>
+
+	                    <p>
+	                        Create, update and manage bakery categories.
+	                    </p>
+
+	                    <a th:href="@{/admin/categories}"
+	                       class="btn btn-light btn-custom">
+	                        Manage Categories
+	                    </a>
+
+	                </div>
+	            </div>
+	        </div>
+
+	        <!-- Products Card -->
+	        <div class="col-md-4 mb-4">
+	            <div class="card product-card">
+	                <div class="card-body">
+
+	                    <div class="icon">
+	                        <i class="fas fa-birthday-cake"></i>
+	                    </div>
+
+	                    <h3>Products</h3>
+
+	                    <p>
+	                        Add, update and manage bakery products.
+	                    </p>
+
+	                    <a th:href="@{/admin/products}"
+	                       class="btn btn-light btn-custom">
+	                        Manage Products
+	                    </a>
+
+	                </div>
+	            </div>
+	        </div>
+
+	        <!-- Orders Card -->
+	        <div class="col-md-4 mb-4">
+	            <div class="card"
+	                 style="background:linear-gradient(135deg,#f59e0b,#d97706);color:white;">
+	                <div class="card-body">
+
+	                    <div class="icon">
+	                        <i class="fas fa-truck"></i>
+	                    </div>
+
+	                    <h3>Orders</h3>
+
+	                    <p>
+	                        Monitor customer orders and update delivery status.
+	                    </p>
+
+	                    <a th:href="@{/admin/orders}"
+	                       class="btn btn-light btn-custom">
+	                        Manage Orders
+	                    </a>
+
+	                </div>
+	            </div>
+	        </div>
+
+	    </div>
+	</div>
+    <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+	<footer class="text-center mt-5 p-4"
+	        style="background:#1e293b;color:white;">
+
+	    <h6>Golden Crust Bakery Admin Portal</h6>
+
+	    <p class="mb-0">
+	        Spring Boot • Thymeleaf • MySQL
+	    </p>
+
+	</footer>
+</body>
+</html>  

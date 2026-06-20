@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Manage Orders</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<style>
+
+	body{
+	    font-family:'Inter',sans-serif;
+	    background:#f4f7fc;
+	}
+
+.navbar{
+    background:linear-gradient(90deg,#1e293b,#334155)!important;
+}
+
+.navbar-brand{
+    color:white !important;
+    font-size:28px;
+    font-weight:700;
+}
+
+.page-title{
+    text-align:center;
+    margin:40px 0;
+}
+
+.page-title h2{
+    font-weight:800;
+    color:#1e293b;
+    font-size:34px;
+}
+.page-title p{
+    color:#64748b;
+}
+
+.table-card{
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.12);
+    border-top:5px solid #2563eb;
+}
+
+.table thead{
+    background:#1e293b;
+    color:white;
+}
+
+.badge-pending{
+    background:#f59e0b;
+    color:white;
+    padding:8px 12px;
+    border-radius:20px;
+}
+
+.back-btn{
+    border-radius:25px;
+    font-weight:600;
+}
+.table tbody tr:hover{
+    background:#f8fafc;
+}
+
+.badge{
+    font-size:13px;
+    border-radius:20px;
+}
+
+.table-card{
+    border-top:5px solid #2563eb;
+}
+
+.table td,
+.table th{
+    padding:12px;
+    vertical-align:middle;
+}
+
+.page-title h2{
+    letter-spacing:0.5px;
+}
+.container{
+    max-width:1200px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+    <div class="container">
+
+        <a class="navbar-brand">
+            DPKR
+        </a>
+
+        <div class="ml-auto">
+
+			<a th:href="@{/admin}"
+			   class="btn btn-danger back-btn">
+			    Dashboard
+			</a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<div class="container">
+
+    <div class="page-title">
+		<h2>Order Management</h2>
+
+		<p>
+		    Track customer purchases, update delivery status and manage order processing.
+		</p>
+
+    </div>
+
+    <div class="table-card">
+		<h4 class="mb-4 font-weight-bold text-primary">
+		    Customer Orders
+		</h4>
+        <table class="table table-hover">
+
+			<thead>
+				<tr>
+				    <th>Order ID</th>
+				    <th>User</th>
+					<th>Products</th>
+				    <th>Amount</th>
+				    <th>Address</th>
+				    <th>Date & Time</th>
+				    <th>Status</th>
+				    <th>Action</th>
+				</tr>
+			</thead>
+
+			<tbody>
+
+				<tr th:each="o : ${orders}">
+
+				    <td>
+				        <strong>#<span th:text="${o.id}"></span></strong>
+				    </td>
+
+				    <td th:text="${o.userEmail}"></td>
+					<td th:text="${o.products}"></td>
+				    <td>
+				        <strong class="text-success">
+				            ₹ <span th:text="${o.amount}"></span>
+				        </strong>
+				    </td>
+
+				    <td th:text="${o.address}"></td>
+
+				    <td th:text="${o.orderDate}"></td>
+
+				    <td>
+
+				        <span th:if="${o.status=='Pending'}"
+				              class="badge badge-warning p-2">
+				            Pending
+				        </span>
+
+				        <span th:if="${o.status=='Confirmed'}"
+				              class="badge badge-primary p-2">
+				            Confirmed
+				        </span>
+
+				        <span th:if="${o.status=='Delivered'}"
+				              class="badge badge-success p-2">
+				            Delivered
+				        </span>
+
+				    </td>
+
+				    <td>
+
+				        <a th:if="${o.status=='Pending'}"
+				           th:href="@{/admin/order/confirm/{id}(id=${o.id})}"
+				           class="btn btn-success btn-sm">
+				            Confirm Order
+				        </a>
+
+				        <a th:if="${o.status=='Confirmed'}"
+				           th:href="@{/admin/order/deliver/{id}(id=${o.id})}"
+				           class="btn btn-primary btn-sm">
+				            Mark Delivered
+				        </a>
+
+				        <span th:if="${o.status=='Delivered'}"
+				              class="text-success font-weight-bold">
+				            Completed ✓
+				        </span>
+
+				    </td>
+
+				</tr>
+			</tbody>
+
+        </table>
+
+    </div>
+
+</div>
+<footer class="text-center mt-5 p-4"
+        style="background:#1e293b;color:white;">
+
+    <h6>Golden Crust Bakery Admin Portal</h6>
+
+    <p class="mb-0">
+        Powered by Spring Boot • Thymeleaf • MySQL
+    </p>
+
+</footer>
+</body>
+</html>
